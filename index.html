@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>CoinPlay Arena</title>
+  <style>
+    body { font-family: Arial; text-align: center; background:#111; color:#fff; }
+    button { padding:15px; font-size:18px; margin:10px; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+<h1>🎮 CoinPlay Arena</h1>
+<h2>Coins : <span id="coins">0</span></h2>
+
+<button onclick="play()">🎯 Jouer & Gagner</button>
+
+<p>⚠️ Coins virtuels – aucun retrait réel</p>
+
+<script>
+  let coins = localStorage.getItem("coins") 
+    ? parseInt(localStorage.getItem("coins")) 
+    : 0;
+
+  document.getElementById("coins").innerText = coins;
+
+  function play() {
+    let gain = Math.floor(Math.random() * 10) + 1;
+    coins += gain;
+    localStorage.setItem("coins", coins);
+    document.getElementById("coins").innerText = coins;
+    alert("🎉 Tu as gagné " + gain + " coins !");
+  }
+</script>
+
+</body>
+</html>
